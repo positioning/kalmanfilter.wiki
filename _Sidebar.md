@@ -1,1 +1,2 @@
-Sidebar something
+**Starter**
+  * [[Quick Start Guide|ArticleQuickStart]]

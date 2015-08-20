@@ -283,7 +283,7 @@ Estimates: 9.08010 6.378500 4.841200 3.701200 2.995100 2.42930 2.18620 1.59080 2
 Std. dev.: 0.08626 0.084381 0.082508 0.084133 0.088606 0.10076 0.12504 0.18936 0.6043
 ```
 
-### Troubleshooting for R-3.0+ ###
+# Troubleshooting for R-3.0+ #
 
 R-3.0 has made some changes to their base functions, and whenever their team decided to do that, they screw us up. Here are fixes we can find after plenty of hard work of tracking them down
 
@@ -306,5 +306,5 @@ R-3.0 has made some changes to their base functions, and whenever their team dec
   source("http://geolocation.googlecode.com/svn/trunk/support/trackit/func_trackit.r")
 ```
 
-### Known issues ###
+# Known issues #
   1. Light data must have a continuous sinusoidal-like waveform, i.e. light "curves" that function resemble square waves (box-car) will not work well in Trackit. Tags that uses the light sensors as an "on-off" switch will not provide adequate information for Trackit to run, which includes recovered tags from Microwave Telemetry and bird tags from BAS.

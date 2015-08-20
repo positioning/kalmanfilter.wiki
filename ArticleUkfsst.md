@@ -1,30 +1,28 @@
-
-
 # Overview #
 
-UKFSST is an add-on package for the statistical environment R to efficiently estimate movement parameters and predict the most probable track from raw light-based geolocations and sea surface temperatures (SST). This package offers an approach to use both types of information in one coherent state-space model and carries out the estimation via the unscented Kalman filter (UKF).
+Ukfsst is an add-on package for the statistical environment R to efficiently estimate movement parameters and predict the most probable track from raw light-based geolocations and sea surface temperatures (SST). This package offers an approach to use both types of information in one coherent state-space model and carries out the estimation via the unscented Kalman filter (UKF).
 
-# Publication #
+# [[Publications|ArticleRefs]] #
 
   * [Ukfsst](http://www.soest.hawaii.edu/PFRP/reprints/lam_nielsen_sibert.pdf) - Lam, Chi H., Anders Nielsen, and John R. Sibert, 2008. Improving light and temperature based geolocation by unscented Kalman filtering. Fisheries Research, 91: 15-25
 
 # How to use #
 
-UKFSST comes with a function explaining how to fit a track. It covers all steps from how to read in the raw track, automatically obtain SST-field, fit the track, and plot and investigate the final track. This help is displayed by typing:
-```
+Ukfsst comes with a function explaining how to fit a track. It covers all steps from how to read in the raw track, automatically obtain SST-field, fit the track, and plot and investigate the final track. This help is displayed by typing:
+```r
   road.map()
 ```
 Also the package comes with a complete example. To see it type:
-```
+```r
   example(blue.shark)
 ```
 
 # Cheatsheet of Ukfsst #
 
-![http://geolocation.googlecode.com/svn/wiki/images/ukfsst.jpg](http://geolocation.googlecode.com/svn/wiki/images/ukfsst.jpg)
+![](https://github.com/positioning/kalmanfilter/wiki/images/ukfsst.jpg)
 
 # Input data format #
-```
+```r
 > track
    day month year  obsLon obsLat obsSst
     10     9 2002  198.04  23.09   30.6
@@ -34,7 +32,7 @@ Also the package comes with a complete example. To see it type:
 
 # Basic Workflow #
 
-```
+```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
 
 library(ukfsst)
@@ -59,8 +57,8 @@ plot(fit)
 
 This problem will appear in the Eastern Atlantic when an animal crosses 0/360 longitude. Even though Ukfsst doesn't natively handle this problem, there is a getaround. It involves adding an offset to the raw longitude values to shift the longitude values to a continuous scale, instead of having a sharp break at 0/360. To achieve that, these are the steps:
 
-> ## 1. Assume the raw data are in the -180 to 180 longitude system, e.g., ##
-```
+##### 1. Assume the raw data are in the -180 to 180 longitude system, e.g., #####
+```r
   > head(track)
   day month year       lon      lat   sst
     9     1 2003 -75.01227 34.84846 21.30
@@ -80,8 +78,8 @@ This problem will appear in the Eastern Atlantic when an animal crosses 0/360 lo
    1    11 2004 13.31000 40.74000 22.78
 ```
 
-> ## 2. Add an offset to the input longitude values ##
-```
+##### 2. Add an offset to the input longitude values #####
+```r
   ### The modified longitude values need to stay within 0-360
   ### An offset of 200 is added here:
   
@@ -95,15 +93,15 @@ This problem will appear in the Eastern Atlantic when an animal crosses 0/360 lo
   [1] 226.1805
 ```
 
-> ## 3. Download SST images with an offset ##
+##### 3. Download SST images with an offset #####
   * First use a modified SST download function
-```
+```r
   source('http://geolocation.googlecode.com/svn/trunk/updates/get-reynolds.R')
 ```
   * Input arguments include a request of SST data from 0 to 360 longitude, so that everything is downloaded
   * Then apply an offset to the downloaded files, via the argument, `offsetx`
   * Finally, trim extra SST data to keep files smaller and within bounds, via the argument, `offset.cutoff`
-```
+```r
   sst.path<-get.reynolds(track[,c(3,2,1)], lonlow=0, lonhigh=360, latlow=18, lathigh=50,
                          minus180=T, offsetx= myoffset, offset.cutoff= maxlon)   
 ```

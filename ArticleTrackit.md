@@ -132,7 +132,7 @@ Warning messages:
 * Light values are already depth-corrected on board of the instrument
 
 ### Recovered light data time series ###
-* Nielsen and Sibert (2007) show that tracks can be reconstructed with high fidelty even when the time series data are at a lower sampling frequency (up to 14 min between successive observations).
+* [[Nielsen and Sibert (2007)|ArticleRefs]] show that tracks can be reconstructed with high fidelty even when the time series data are at a lower sampling frequency (up to 14 min between successive observations).
 * Sub-sampling full resolution time series will also shorten computation time
 * If you want to depth-correct your light measurements, make sure you perform that before sub-sampling your time series
 * Sub-sampling can be done with code like below:
@@ -141,10 +141,10 @@ Warning messages:
 ```
 
 # Output and Plotting #
-## The `fit` object ##
-  * Although you are free to assign any object for the model output, we use `fit` consistently throughout to maintain clarity.
-  * `fit` is only generated when the model converges. If you see any "Error" messages on the R window, it means the model did not converge and you should re-run the model
-```
+### The `fit` object ###
+* Although you are free to assign any object for the model output, we use `fit` consistently throughout to maintain clarity.
+* `fit` is only generated when the model converges. If you see any "Error" messages on the R window, it means the model did not converge and you should re-run the model
+```r
 > fit
 # Trackit version: 0.2-68 
 # Date: 23 Aug 2012 (21:03:56) 
@@ -152,7 +152,7 @@ Warning messages:
 # Maximum gradient component: 0.0001 
 # which means the convergence criteria is obtained.
 ```
-  * You can expose the sub-items in the `fit` object using the dollar sign operator `$`
+* You can expose the sub-items in the `fit` object using the dollar sign operator `$`
 ```
   Parameters:
                 D        ss1     ss2     ss3       rho     bsst  sssst
@@ -179,26 +179,25 @@ Std. dev.: 13.5800 29.58500
 # to get the most probable track type: fit$most.prob.track
 ```
 
-## Number of estimated positions ##
-  * `fit$most.prob.track` will give you 2 estimated geographic positions per day (at dawn and dusk) based on light; and 3 estimated positions per day (at dawn, dusk, SST time point) when sea-surface temperature (SST) are used in combination with light
+### Number of estimated positions ###
+* `fit$most.prob.track` will give you 2 estimated geographic positions per day (at dawn and dusk) based on light; and 3 estimated positions per day (at dawn, dusk, SST time point) when sea-surface temperature (SST) are used in combination with light
 
-## Diagnosis: `plot` function ##
-  * Plot of longitude, latitude, and SST (if used) time series can be shown with the command:
-```
+### Diagnosis: `plot` function ###
+* Plot of longitude, latitude, and SST (if used) time series can be shown with the command:
+```r
   plot(fit)
 ```
-  * Confidence regions are shown in lilac and data points are plotted as crosses
+* Confidence regions are shown in lilac and data points are plotted as crosses
 
-> ![https://github.com/positioning/kalmanfilter/wiki/images/drifter.jpg](https://github.com/positioning/kalmanfilter/wiki/images/drifter.jpg)
+![](https://github.com/positioning/kalmanfilter/wiki/images/drifter.jpg)
 
-## Mapping: `fitmap` function ##
+### Mapping: `fitmap` function ###
   * Built-in mapping allows quick visualization of fitted track. To call,
-```
+```r
   fitmap(fit, ci=T) # ci = T turns on the confidence regions
   points(fit$most.prob.track, pch=20, col="black") # plot waypoints
 ```
-
-> ![https://github.com/positioning/kalmanfilter/wiki/images/drifter-map.jpg](https://github.com/positioning/kalmanfilter/wiki/images/drifter-map.jpg)
+![](https://github.com/positioning/kalmanfilter/wiki/images/drifter-map.jpg)
 
 # A fix for animals crossing from 360 to 0 longitude and vice versa #
 
@@ -211,21 +210,21 @@ Std. dev.: 13.5800 29.58500
 | West, e.g., 70 W                    | West, e.g., 40 W                        | No             | Only the SST step is needed if running Trackit+SST |
 | East, e.g., 10 E                    | East, e.g., 5 E                         | No             | Only the SST step is needed if running Trackit+SST|
 
-> ## SST step (for running Trackit+SST) - just make sure you download all data from 0-360 longitude ##
-```
+### SST step (for running Trackit+SST) - just make sure you download all data from 0-360 longitude ###
+```r
   ### For example, we are requesting all data between 26 and 51 N for the world
   
   sst.path<-get.sst.from.server(track, lonlow=0, lonhigh=360, latlow=26, lathigh=51)
 ```
 
-> ## 1. Download a hotfix script ##
-```
+### 1. Download a hotfix script ###
+```r
   library(trackit)
   source('http://geolocation.googlecode.com/svn/trunk/updates/lon180trackit.r')
 ```
 
-> ## 2. Obtain simulated example files for a migratory bird (start West, end East) to follow along ##
-```
+### 2. Obtain simulated example files for a migratory bird (start West, end East) to follow along ###
+```r
 track=read.table("http://geolocation.googlecode.com/svn/trunk/testdir/180case/light.dat", sep=" ", head=T)
 sst=read.csv("http://geolocation.googlecode.com/svn/trunk/testdir/180case/sstvalues.csv", head=T)
 truth <- read.table("http://geolocation.googlecode.com/svn/trunk/testdir/180case/truth.dat", sep=" ", head=F)
@@ -234,29 +233,27 @@ truth <- read.table("http://geolocation.googlecode.com/svn/trunk/testdir/180case
 sst <- subset(sst, sst>0)
 ```
 
-> ## 3. Run `prepit` as usual ##
-```
+### 3. Run `prepit` as usual ###
+```r
   ### Running Trackit+SST, therefore, download the satellite imagery
   sst.path = get.sst.from.server(track,0,360,26,51)
   
   ### prepit step
   prep.track<-prepit(track, sst=sst, 
                      fix.first=c(285,35,2003,1,1,0,0,0),
-			fix.last=c(10.96376520823528721849,35.92527349625796517785,2004,1,1,0,0,0))
-  
+			fix.last=c(10.96376520823528721849,35.92527349625796517785,2004,1,1,0,0,0))  
 ```
 
-> ## 4. Apply the hot fix and run `trackit` as usual ##
-```
+### 4. Apply the hot fix and run `trackit` as usual ###
+```r
   ### Direction: "WE" for West to East, otherwise "EW" for East to West
   prep.track <- hotfix.dayline(prep.track, direction="WE") 
   
-  fit <- trackit(prep.track, rad.ph=-1, D.i=1200, rad.i=400)
-  
+  fit <- trackit(prep.track, rad.ph=-1, D.i=1200, rad.i=400)  
 ```
 
-> ## 5. Adjust longitude values from 0-360 to -180 to 180 for plotting purposes ##
-```
+### 5. Adjust longitude values from 0-360 to -180 to 180 for plotting purposes ###
+```r
   fit <- switch2lon180(fit)
   
   ### Plotting
@@ -265,10 +262,10 @@ sst <- subset(sst, sst>0)
   points(fit$most.prob.track, col=2,pch=20)  # Trackit solution in red points
 ```
 
-![http://geolocation.googlecode.com/svn/trunk/testdir/180case/sim-track.jpg](http://geolocation.googlecode.com/svn/trunk/testdir/180case/sim-track.jpg)
+![](http://geolocation.googlecode.com/svn/trunk/testdir/180case/sim-track.jpg)
 
-  * And finally the results,
-```
+* And finally the results,
+```r
 # Trackit version: 0.2-6 
 # Date: 25 Jun 2014 (10:05:46) 
 # Negative log likelihood: 27232 
@@ -284,7 +281,6 @@ Std. dev.:   70.712 6.5068e-06 0.059006 0.065179 0.0021121 0.033441  0.59735  0.
               phi7     phi8     phi9    phi10    phi11   phi12   phi13   phi14  phi15
 Estimates: 9.08010 6.378500 4.841200 3.701200 2.995100 2.42930 2.18620 1.59080 2.4640
 Std. dev.: 0.08626 0.084381 0.082508 0.084133 0.088606 0.10076 0.12504 0.18936 0.6043
-
 ```
 
 # Troubleshooting for R-3.0+ #

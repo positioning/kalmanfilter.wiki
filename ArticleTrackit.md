@@ -86,13 +86,13 @@ fit<-trackit(prep.track)
   ?get.blended.sst
 ```
 ##### 5. Prepare data for trackit via the `prepit` function #####
-    * Make sure `fix.first` and `fix.last` contain the correct release and reporting/ recapture postions
-    * `fix.first` or `fix.last` are formated as below:
+* Make sure `fix.first` and `fix.last` contain the correct release and reporting/ recapture postions
+* `fix.first` or `fix.last` are formated as below:
 ```r
 (longitude in 0-360 degree system, latitude, year, month, day, hour, minute, second)
 ```
-    * Set `scan=FALSE` when transmitted light data are used (Wildlife Computer tags)
-    * Arguments `sst` and `localsstfolder` are only required when you desire to do SST matching as well, e.g.
+* Set `scan=FALSE` when transmitted light data are used (Wildlife Computer tags)
+* Arguments `sst` and `localsstfolder` are only required when you desire to do SST matching as well, e.g.
 ```r
   # Will not run
   # prep.track <- prepit(track, ...,
@@ -100,7 +100,7 @@ fit<-trackit(prep.track)
   #                       localsstfolder="c:/temp/sstfolder")
 ```
 ##### 6. Run the model via the `trackit` function #####
-    * It is not uncommon that model fails to converge. Try using different initial values or turn off estimation of some **[parameters](ArticleParTrackit.md)** to simplify the model. For instance, for tracks with a very short deployment, try
+* It is not uncommon that model fails to converge. Try using different initial values or turn off estimation of some **[parameters](ArticleParTrackit.md)** to simplify the model. For instance, for tracks with a very short deployment, try
 ```r
   fit <- trackit(prep.track, ss3.ph=-1)
 
@@ -110,7 +110,7 @@ fit<-trackit(prep.track)
   When SST is used, the parameters rad, bsst and sssst can be tweaked too.
 ```
 ##### 7. Re-run the model where necessary (sorry - this is usually the case!) #####
-    * When a model fails to converge, no output files can be generated, and that usually results in a series of warning and error messages. Those messages do not mean there is any software problem other than the model fails (I know, still disappointing). This is a simple of such messages. Return to Step 6 to give it another try.
+* When a model fails to converge, no output files can be generated, and that usually results in a series of warning and error messages. Those messages do not mean there is any software problem other than the model fails (I know, still disappointing). This is a simple of such messages. Return to Step 6 to give it another try.
 ```r
 ### An example ###
 
@@ -126,15 +126,15 @@ Warning messages:
 ```
 
 # Subsampling light data #
-## Transmitted light data ##
-  * Only available now with Wildlife Computer PSATs
-  * Light values are already depth-corrected on board of the instrument
-## Recovered light data time series ##
-  * Nielsen and Sibert (2007) show that tracks can be reconstructed with high fidelty even when the time series data are at a lower sampling frequency (up to 14 min between successive observations).
-  * Sub-sampling full resolution time series will also shorten computation time
-  * If you want to depth-correct your light measurements, make sure you perform that before sub-sampling your time series
-  * Sub-sampling can be done with code like below:
-```
+### Transmitted light data ###
+* Only available now with Wildlife Computer PSATs
+* Light values are already depth-corrected on board of the instrument
+### Recovered light data time series ###
+* Nielsen and Sibert (2007) show that tracks can be reconstructed with high fidelty even when the time series data are at a lower sampling frequency (up to 14 min between successive observations).
+* Sub-sampling full resolution time series will also shorten computation time
+* If you want to depth-correct your light measurements, make sure you perform that before sub-sampling your time series
+* Sub-sampling can be done with code like below:
+```r
   track2 <- track[seq(1,nrow(track),2),] # Retain every other row
 ```
 

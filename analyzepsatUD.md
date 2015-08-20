@@ -1,7 +1,7 @@
 # An illustrated script to using analyzepsat for utilization distribution #
 
-Here is some R code to get started
-Add your content here.
+Here is some R code to get started -
+
 ```r
 # load libraries
 library(analyzepsat)
@@ -27,9 +27,7 @@ points(fit1$most.prob.track, typ='o', col=4, pch=19, cex=.7)
 polygon(gmt3, col = 'black')
 title('big.241 most probable track') 
 ```
-
 ![](https://github.com/positioning/kalmanfilter/wiki/images/big241-MPT.jpeg)
-
 ```r
 # prepare for bathymetric correction
 ftrack1 = prepb(fit1, big.241)
@@ -59,9 +57,7 @@ polygon(gmt3, col = 'black')
 degAxis(1)
 degAxis(2)
 ```
-
 ![](https://github.com/positioning/kalmanfilter/wiki/images/big241-btrack.jpeg)
-
 ```r
 # get the utilization distribution
 btrack1[,8] = btrack1[,8]+360  # add 360 back to longitude so the gmt polygons match
@@ -87,29 +83,22 @@ image(ud1, zlim = c(0,.99),  xlim = c(-160, -140)+360, ylim = c(10,25),
 image.plot(matrix(c(0,100)), col =  gray.colors(100,start = 0, end = 1),
  smallplot = c(.65,.70,.25,.85) , legend.only=T, axis.args=axis.args)
 ```
-
 ![](https://github.com/positioning/kalmanfilter/wiki/images/big241-UD.jpeg)
-
 ```r
 # add the track
 data(ATL)
 data(myramps)
 plot.btrack(btrack1, offset=0, add=T, ci=F)
 ```
-
 ![](https://github.com/positioning/kalmanfilter/wiki/images/big241-UD-track.jpeg)
-
 ```r
 # now use the fixed kernel density
 fkern = kernelUD(btrack1[,8:9])
 ukern = getvolumeUD(fkern)
 ```
-
 ![](https://github.com/positioning/kalmanfilter/wiki/images/big241-fixedKD.jpeg)
-
 **Side-by-side comprison shows that fixed kernel methods overestimate the utilization
 ![](https://github.com/positioning/kalmanfilter/wiki/images/big241-fixedKD-vs-track2KD.jpeg)**
 
 # Summary #
 The track2KD and kern2UD functions in analyzepsat utilize the error structure estimated through the KF methods on these pages to directly estimate the utilization (Galuardi et. al, in prep).
-

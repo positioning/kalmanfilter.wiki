@@ -1,30 +1,28 @@
-
-
 # Overview #
 
-Trackit is an add-on package for the statistical environment **R** to efficiently estimate movement parameters and predict "the most probable track" directly from the raw light measurements obtained from archival tagged individuals. Its basic use is to fit and plot the model described in Nielsen and Sibert 2007.
+Trackit is an add-on package for the statistical environment **[R](http://www.r-project.org/)** to efficiently estimate movement parameters and predict "the most probable track" directly from the raw light measurements obtained from archival tagged individuals. Its basic use is to fit and plot the model described in [[Nielsen and Sibert 2007|ArticleRefs]].
 
 The model is unique in estimating the most probable track without making any light-level threshold assumptions, or constraining the movement of the tag between dawn and dusk. The model generates 2 estimated geographic positions per day (at dawn and dusk) based on light; and 3 estimated positions per day (at dawn, dusk, SST time point) when sea-surface temperature (SST) are used in combination with light. The covariance structure of the model is designed to handle high correlations between light measurements, such as might be caused by local weather conditions. The yearly pattern in latitude precision is estimated by propagating the data uncertainties through the geolocation process. The model has been applied to simulated data, mooring studies, and real deployments on swimming and diving fish.
 
-# Publications #
+# [[Publications|ArticleRefs]] #
 
   * [Trackit with SST](http://www.int-res.com/abstracts/meps/v419/p71-84/) - Lam, Chi H., Anders Nielsen, and John R. Sibert, 2010. Incorporating sea-surface temperature to the light-based geolocation model TrackIt. Marine Ecology Progress Series 419:71-84
   * [Trackit](http://www.soest.hawaii.edu/PFRP/reprints/Nielsen_Sibert_2007.pdf) - Nielsen, Anders, and John R. Sibert, 2007. State-space model for light-based tracking of marine animals. Canadian Journal of Fisheries and Aquatic Sciences 64: 1055-1068.
 
 # Cheatsheet of Trackit #
 
-![http://geolocation.googlecode.com/svn/wiki/images/trackit.jpg](http://geolocation.googlecode.com/svn/wiki/images/trackit.jpg)
+![](https://github.com/positioning/kalmanfilter/wiki/images/trackit.jpg)
 
-# See an example in R before working on your own dataset #
+### See an example in R before working on your own dataset ###
 
-```
+```r
 source('http://geolocation.googlecode.com/svn/trunk/test-trackit.r')
 ```
 
 # Now, for your own data: #
-# Input data format #
-> ## 1. Light data ##
-```
+#### Input data format ####
+> ##### 1. Light data #####
+```r
 > track
   year month day hour min sec depth light  temp
   2003     9   8    2  32   0  22.5   173 21.75
@@ -35,11 +33,11 @@ source('http://geolocation.googlecode.com/svn/trunk/test-trackit.r')
   2003     9   8    2  37   0  22.0   173 21.75
 ```
   * `depth` values can be used for correcting light measurements taken at deeper depths. This is only recommended when detailed, high resolution time series is available. Check documentation for usage
-```
+```r
   ?two.layer.depth.corr
 ```
-> ## 2. SST data ##
-```
+> ##### 2. SST data #####
+```r
 > tagsst
   year month day hour min sec sst
   2003     9   8    0   0   0  21.7
@@ -52,7 +50,7 @@ source('http://geolocation.googlecode.com/svn/trunk/test-trackit.r')
 
 # Basic Workflow #
 
-```
+```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
 
 library(trackit)
@@ -74,11 +72,11 @@ fit<-trackit(prep.track)
   1. Load packages
   1. Read in data files (light, SST data)
   1. (Optional) Perform depth correction of light measurements
-```
+```r
   track <- two.layer.depth.corr(track)
 ```
   1. (Optional) Download SST satellite imagery
-```
+```r
   sstfolder <- get.sst.from.server(track,200,250,10,40)
   # the arguments above are the track and bounding box for downloading SST, which is:
   # longitude start, longitude end, latitude start, latitude end
@@ -90,12 +88,12 @@ fit<-trackit(prep.track)
   1. Prepare data for trackit via the `prepit` function
     * Make sure `fix.first` and `fix.last` contain the correct release and reporting/ recapture postions
     * `fix.first` or `fix.last` are formated as below:
-```
+```r
 (longitude in 0-360 degree system, latitude, year, month, day, hour, minute, second)
 ```
     * Set `scan=FALSE` when transmitted light data are used (Wildlife Computer tags)
     * Arguments `sst` and `localsstfolder` are only required when you desire to do SST matching as well, e.g.
-```
+```r
   # Will not run
   # prep.track <- prepit(track, ...,
   #                       sst=tagsst, 
@@ -103,7 +101,7 @@ fit<-trackit(prep.track)
 ```
   1. Run the model via the `trackit` function
     * It is not uncommon that model fails to converge. Try using different initial values or turn off estimation of some **[parameters](ArticleParTrackit.md)** to simplify the model. For instance, for tracks with a very short deployment, try
-```
+```r
   fit <- trackit(prep.track, ss3.ph=-1)
 
   Tips: other options to use: 
@@ -113,7 +111,7 @@ fit<-trackit(prep.track)
 ```
   1. Re-run the model where necessary (sorry - this is usually the case!)
     * When a model fails to converge, no output files can be generated, and that usually results in a series of warning and error messages. Those messages do not mean there is any software problem other than the model fails (I know, still disappointing). This is a simple of such messages. Return to Step 6 to give it another try.
-```
+```r
 
 ### An example ###
 
@@ -126,9 +124,7 @@ Warning messages:
   'ukf.exe' execution failed with error code 1
 4: In file(file, "rt") :
   cannot open file 'ukf.std': No such file or directory
-
 ```
-
 
 # Subsampling light data #
 ## Transmitted light data ##
@@ -192,7 +188,7 @@ Std. dev.: 13.5800 29.58500
 ```
   * Confidence regions are shown in lilac and data points are plotted as crosses
 
-> ![http://geolocation.googlecode.com/svn/wiki/images/drifter.jpg](http://geolocation.googlecode.com/svn/wiki/images/drifter.jpg)
+> ![https://github.com/positioning/kalmanfilter/wiki/images/drifter.jpg](https://github.com/positioning/kalmanfilter/wiki/images/drifter.jpg)
 
 ## Mapping: `fitmap` function ##
   * Built-in mapping allows quick visualization of fitted track. To call,
@@ -201,7 +197,7 @@ Std. dev.: 13.5800 29.58500
   points(fit$most.prob.track, pch=20, col="black") # plot waypoints
 ```
 
-> ![http://geolocation.googlecode.com/svn/wiki/images/drifter-map.jpg](http://geolocation.googlecode.com/svn/wiki/images/drifter-map.jpg)
+> ![https://github.com/positioning/kalmanfilter/wiki/images/drifter-map.jpg](https://github.com/positioning/kalmanfilter/wiki/images/drifter-map.jpg)
 
 # A fix for animals crossing from 360 to 0 longitude and vice versa #
 

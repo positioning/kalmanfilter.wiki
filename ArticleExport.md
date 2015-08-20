@@ -12,7 +12,7 @@ Type `?write.table` for examples and options
 
 Assume we have run our tracks successfully, and everything is in an active R session, we can output the tracks for other programs.
 
-* Download the export script for R, [fit2csv](../blob/master/updates/fit2csv.R) (Right-click to "save link/ file as")
+* Download the export script for R, [fit2csv](https://raw.githubusercontent.com/positioning/kalmanfilter/master/updates/fit2csv.R) (Right-click to "save link/ file as")
 
 * Make sure you note where you save the downloaded file. Drag-and-drop the file into the main R window, or use the function, `source`
 

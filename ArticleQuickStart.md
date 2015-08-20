@@ -136,7 +136,7 @@ save(fit3, file="kf-example.Rdata")
 
 Assume we have run our tracks successfully, and everything is in an active R session, we can output the tracks for other programs.
 
-* Download the export script for R, [fit2csv](http://geolocation.googlecode.com/svn/trunk/updates/fit2csv.R) (Right-click to "save link/ file as")
+* Download the export script for R, [fit2csv](http://raw.githubusercontent.com/positioning/kalmanfilter/master/updates/fit2csv.R) (Right-click to "save link/ file as")
 
 * Make sure you note where you save the downloaded file. Drag-and-drop the file into the main R window, or use the function, `source`
 

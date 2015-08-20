@@ -10,11 +10,11 @@ Ukfsst is an add-on package for the statistical environment R to efficiently est
 
 Ukfsst comes with a function explaining how to fit a track. It covers all steps from how to read in the raw track, automatically obtain SST-field, fit the track, and plot and investigate the final track. This help is displayed by typing:
 ```r
-  road.map()
+road.map()
 ```
 Also the package comes with a complete example. To see it type:
 ```r
-  example(blue.shark)
+example(blue.shark)
 ```
 
 # Cheatsheet of Ukfsst #
@@ -96,14 +96,14 @@ This problem will appear in the Eastern Atlantic when an animal crosses 0/360 lo
 ##### 3. Download SST images with an offset #####
   * First use a modified SST download function
 ```r
-  source('http://geolocation.googlecode.com/svn/trunk/updates/get-reynolds.R')
+source('http://geolocation.googlecode.com/svn/trunk/updates/get-reynolds.R')
 ```
   * Input arguments include a request of SST data from 0 to 360 longitude, so that everything is downloaded
   * Then apply an offset to the downloaded files, via the argument, `offsetx`
   * Finally, trim extra SST data to keep files smaller and within bounds, via the argument, `offset.cutoff`
 ```r
-  sst.path<-get.reynolds(track[,c(3,2,1)], lonlow=0, lonhigh=360, latlow=18, lathigh=50,
-                         minus180=T, offsetx= myoffset, offset.cutoff= maxlon)   
+sst.path<-get.reynolds(track[,c(3,2,1)], lonlow=0, lonhigh=360, latlow=18, lathigh=50,
+                       minus180=T, offsetx= myoffset, offset.cutoff= maxlon)   
 ```
   * Once download is complete, you are good to go!
   * Lastly, make sure once you have obtained a fit, substract the offset from the fitted object.

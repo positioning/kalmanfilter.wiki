@@ -1,5 +1,3 @@
-
-
 # Importing data into R #
 
 Since there are many tutorial written to import and export data, we will refer to pages that do a good job in describing that process (below).
@@ -9,32 +7,32 @@ However we have some tips for users:
   * 1. Know your working directory
 
 > Your working directory is the first place R looks for reading and writing files, so your life will be a lot easier if you know where this directory is. Working directory can be looked up with R via the command:
-```
+```r
    getwd()
 ```
 
 > To reassign your working directory, put your directory path in quotes (single or double):
-```
+```r
     setwd("C:/temp")
 ```
 
 > or in Linux and Mac
-```
+```r
    setwd("~/temp")
 ```
 
 > Once you know your work directory, you can supply a filename of the files residing in the working directory without specifying the exact path, e.g.
-```
+```r
    read.csv("mydata.csv")
 ```
 
 > instead of
-```
+```r
    read.csv("C:/temp/mydata.csv")
 ```
 
   * 2. Use a single forward slash for directory path (think Linux/ Mac) or use double backslash in Windows:
-```
+```r
    setwd("C:\\temp")
 ```
 
@@ -48,7 +46,7 @@ Assume we have run our tracks successfully, and everything is in an active R ses
 
   * Make sure you note where you save the downloaded file. Drag-and-drop the file into the main R window, or use the function, `source`
 
-```
+```r
 # Note: delete the hash sign (#) to uncomment a line
 
 # Preparation; find out/ define your working directory:
@@ -70,7 +68,7 @@ fit2csv(fit2)
   * `-b.csv` - model parameters
   * `-c.csv` - initialization values to model
 
-# R tutorials on import and export #
+### R tutorials on import and export ###
 
   1. [UCLA R Import Tutorial](http://www.ats.ucla.edu/stat/r/modules/raw_data.htm)
   1. [UCLA R Subsetting Data](http://www.ats.ucla.edu/stat/R/modules/subsetting.htm)

@@ -3,7 +3,7 @@
 R can easily write an object to a text file via the function, `write.table`:
 
 ```r
-   write.table(mydata, "C:/mydata.txt", sep="\t")
+write.table(mydata, "C:/mydata.txt", sep="\t")
 ```
 
 Type `?write.table` for examples and options

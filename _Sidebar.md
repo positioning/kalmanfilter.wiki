@@ -1,12 +1,15 @@
 **Starter**
   * [[Quick Start Guide|ArticleQuickStart]]
+  
 **Fundamentals**
   * [[Introduction to Geolocation|ArticleIntro]]  
   * [[Fundamentals of Tagging|DataFundamentals]]
   * [[Abbreviations and Terminology|ArticleTerms]]
+  
 **R-basics**	
   * [[Importing data to R|ArticleImport]]
   * [[Exporting data from R|ArticleExport]]
+  
 **Essentials**	
   * [[Overview of KF geolocation packages|ArticleKF]]
   * [[Package details - Kftrack|ArticleKftrack]]
@@ -18,12 +21,15 @@
   * [[Package details - Trackit|ArticleTrackit ]]
   * [[Trackit Parameters|ArticleParTrackit]]
   * [[Trackit Reference manual|ArticleRefTrackit]]
+  
 **Extras**	
   * [[Bathymetric correction with Analyzepsat|Analyzepsat ]]
   * [[Generating Utilization Distribution (UD)|analyzepsatUD]]
+  
 **Others**  
   * [[Working with Wildlife Computers DAP/GPE|ArticleWcDap]]
   * [[Other geolocation tools|ArticlePedersen]]
+  
 **Reference**	
   * [[Publications|ArticleRefs ]]
   * [[Web Resources|WebResources]]

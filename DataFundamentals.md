@@ -1,10 +1,8 @@
-
-
-# For new users of electronic tagging ... #
+# For new users of electronic tagging#
 
 Electronic tags, also referred to as data storage tags or biologgers, are miniaturized data loggers that provide measurement capabilities. Sizes of these tags have been dramatically reduced from the early days, when a tag resembled a backpack to nowadays where an implantable tag can be as tiny as a vitamin pill. The electronic components include a clock, a pressure (depth) sensor, a temperature sensor, and often a light level sensor. Salinity, fluorescence, pH and sonic measurements are available in some specialized studies ([Laidre et al. 2010](http://www.informaworld.com/smpp/content~content=a924373410~db=all); [Papastamatiou et al. 2007](http://journals.cambridge.org/abstract_S099074400800003X); [Meyers et al. 2010](http://www.springerlink.com/content/a524378202138363/abstract/)). Additional sensors like accelerometer ([Houghton et al. 2009](http://www.springerlink.com/content/h0m753m7581u113x/)) and magnetometer ([Sturlaugsson et al. 2009](http://www.star-oddi.com/resources/Files/Sturlaugsson-et-al-ICES-09_revised.pdf)) can further expand a tag's measuring capacity.
 
-![http://tagbase.googlecode.com/svn/trunk/images/TagTypes.png](http://tagbase.googlecode.com/svn/trunk/images/TagTypes.png)
+![](https://github.com/positioning/kalmanfilter/wiki/images/TagTypes.png)
 
 > _Tags used in studying marine animals. Clockwise from the top left: (a) conventional tags of various forms. The elongated plastic tags are often referred as spaghetti tags;(b) a pop-up satellite archival tags (PSAT or PAT) attached on a striped marlin (red arrow); (c) a Lotek Wireless LAT-series archival tag; (d) surgical implanting of an archival tag in an albacore tuna. Note the sensor stalk protuding out from the fish on the top right; (e) a resting Southern elephant seal carrying a Argos satellite telemetry tag; and (f) an advanced archival tag package with accelerometer and digital camera mounted on the dorsal fin of a tiger shark. Photo credits: Pfleger Institute of Environmental Research (a,b); Lotek Wireless Inc. (c); National Marine Fisheries Service (d); Chris Oosthuizen (e); and Hawaii Institute of Marine Biology, Shark & Reef Fish Research (f)._
 

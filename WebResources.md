@@ -24,13 +24,13 @@ Many species of tuna occupy entire ocean basins, but movement patterns vary betw
 
 Tagbase is a relational database application for the management of biologging data from electronic tags deployed on various marine animals. Tagbase implements a comprehensive relational model handling archival, pop-up archival satellite and telemetry tag files from all major tag manufacturers. Implemented in Microsoft Access, this application can be easily ported to a variety of database management systems across platforms.
 
-![http://tagbase.googlecode.com/svn/trunk/images/tagbase.gif](http://tagbase.googlecode.com/svn/trunk/images/tagbase.gif)
+![](https://github.com/positioning/kalmanfilter/wiki/images/tagbase.gif)
 
 
 ## Pelagic Habitat Analysis Module (PHAM) ##
 #### http://phamlite.com/aboutpham.html ####
 
-![http://tagbase.googlecode.com/svn/trunk/images/pham.jpg](http://tagbase.googlecode.com/svn/trunk/images/pham.jpg)
+![](https://github.com/positioning/kalmanfilter/wiki/images/pham.jpg)
 
 PHAM is a set of software tools designed to assist fisheries managers, scientists, and researchers to examine and predict the habitat for pelagic ocean biota utilising presence/absence or abundance data for the biota combined with environmental datasets such as satellite imagery, bathymetry, survey cruises, and ocean circulation models.
 
@@ -55,16 +55,6 @@ Xtractomatic is a set of free routines that allow client-side access of environm
 ![http://www.pfeg.noaa.gov/products/EDC/images/edcbanner3x.jpg](http://www.pfeg.noaa.gov/products/EDC/images/edcbanner3x.jpg)
 
 The Environmental Data Connector (EDC) is a tool that allows users to connect to THREDDS/OPeNDAP servers from within ArcGIS and download environmental data.  It was developed for the National Oceanic and Atmospheric Administration (NOAA) Fisheries by Applied Science Associates, Inc. (ASA). The EDC is available in two versions: the original EDC which is designed to work in conjunction with ArcGIS, and the EDC Standalone version which can be run outside ArcGIS.
-
-
-## Electronic Tagging Data Repository ##
-#### https://www.soest.hawaii.edu/tag-data/ ####
-
-![https://www.soest.hawaii.edu/tag-data/banner.gif](https://www.soest.hawaii.edu/tag-data/banner.gif)
-
-A facility for exchange of data derived from electronic tags developed by John Sibert and Johnoel Ancheta of [Pelagic Fisheries Research Program](http://www.soest.hawaii.edu/PFRP/pfrp1.html) at University of Hawaii at Manoa. It is a part of the developing new culture of science where more is gained by sharing information than by locking it away in dark filing cabinets.
-
-The Electronic Tagging Data Repository (ETDR) is a facility for storage of data and metadata derived from electronic tags. ETDR makes extensive use of tools developed by the Knowledge Network for Biocomplexity (KNB). All metadata of the ETDR conform to the Ecological Metadata Language (EML) and eXtensible Markup Language (XML). EML is a fully documented open standard developed for ecological data and adapted for electronic tags. XML is a robust file format developed by w3.org. The data are housed on a metacat server which stores, retrieves and displays data conforming to the EML standard.
 
 
 ## Satellite Tracking and Analysis Tool (STAT) ##

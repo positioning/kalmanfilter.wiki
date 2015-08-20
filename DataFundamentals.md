@@ -33,6 +33,7 @@ _This list is not meant to be comprehensive. Please suggest more as comments_
   * Cefas Technology Limited (CTL): http://www.cefastechnology.co.uk
   * Desert Star Systems LLC: Underwater and Defense Systems : http://www.desertstar.com
   * Lotek Wireless Inc.: Fish and wildlife monitoring systems: http://www.lotek.com
+  * Loggerhead Instruments: http://loggerhead.com/
   * Microwave Telemetry Inc.: Bird and Fish Tracking Transmitters: http://www.microwavetelemetry.com
   * Sea Mammal Research Unit: http://www.smru.st-and.ac.uk
   * Sirtrack: Wildlife tracking solutions: http://www.sirtrack.com

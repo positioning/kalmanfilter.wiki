@@ -75,7 +75,7 @@ fit<-trackit(prep.track)
 ```r
   track <- two.layer.depth.corr(track)
 ```
-  1. (Optional) Download SST satellite imagery
+##### 4. (Optional) Download SST satellite imagery #####
 ```r
   sstfolder <- get.sst.from.server(track,200,250,10,40)
   # the arguments above are the track and bounding box for downloading SST, which is:
@@ -85,7 +85,7 @@ fit<-trackit(prep.track)
   # Look for help for get.blended.sst if you want to use higher-resolution imagery
   ?get.blended.sst
 ```
-  1. Prepare data for trackit via the `prepit` function
+##### 5. Prepare data for trackit via the `prepit` function #####
     * Make sure `fix.first` and `fix.last` contain the correct release and reporting/ recapture postions
     * `fix.first` or `fix.last` are formated as below:
 ```r
@@ -99,7 +99,7 @@ fit<-trackit(prep.track)
   #                       sst=tagsst, 
   #                       localsstfolder="c:/temp/sstfolder")
 ```
-  1. Run the model via the `trackit` function
+##### 6. Run the model via the `trackit` function #####
     * It is not uncommon that model fails to converge. Try using different initial values or turn off estimation of some **[parameters](ArticleParTrackit.md)** to simplify the model. For instance, for tracks with a very short deployment, try
 ```r
   fit <- trackit(prep.track, ss3.ph=-1)
@@ -109,10 +109,9 @@ fit<-trackit(prep.track)
   ss1.ph=4 or ss2.ph=4 (don't turn off ss1 or ss2, you can but you must check the outputs)
   When SST is used, the parameters rad, bsst and sssst can be tweaked too.
 ```
-  1. Re-run the model where necessary (sorry - this is usually the case!)
+##### 7. Re-run the model where necessary (sorry - this is usually the case!) #####
     * When a model fails to converge, no output files can be generated, and that usually results in a series of warning and error messages. Those messages do not mean there is any software problem other than the model fails (I know, still disappointing). This is a simple of such messages. Return to Step 6 to give it another try.
 ```r
-
 ### An example ###
 
 Error in file(file, "rt") : cannot open the connection In addition:

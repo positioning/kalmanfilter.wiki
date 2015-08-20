@@ -1,10 +1,10 @@
 # Overview #
 
-Kfsst is superceded by Ukfsst. Refer to ArticleUkfsst and ArticleRefKfsst for usage details. 
+Kfsst is superceded by **[[Ukfsst|ArticleUkfsst]]**. Refer to **[[Ukfsst|ArticleUkfsst]]** and [[Ukfsst parameters|ArticleParUkfsst]] for usage details. 
 
 # Installation #
 
-** We recommend the following R version:
+We recommend files associated with an older R version:
 
   * R-2.8.1
 

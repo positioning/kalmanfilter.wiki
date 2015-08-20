@@ -1,12 +1,10 @@
-
-
 # Overview #
 
-Kftrack is an add-on package for the statistical environment **R** to estimate movement parameters and predict "the most probable track" from any given position pairs (longitude, latitude). Its basic use is to fit and plot the model described in Sibert et al. 2003.
+Kftrack is an add-on package for the statistical environment **[R](http://www.r-project.org/)** to estimate movement parameters and predict "the most probable track" from any given position pairs (longitude, latitude). Its basic use is to fit and plot the model described in [[Sibert et al. 2003|ArticleRefs]].
 
 The model is one of the most simple yet versatile tools for geolocation. It is recommended to use this model on any continuous tracking data, including GPS/ Argos satellite tags. Using Kftrack allows a complete description of errors and estimation of movement parameters. Kftrack runs very fast and can handle tough/ messy data situation when other more advanced models may not provide a good fit.
 
-# Publications #
+# [[Publications|ArticleRefs]] #
 
 [Kftrack](http://www.soest.hawaii.edu/PFRP/reprints/sibert_horizontal.pdf) - Sibert, J.R., Musyl, M.K., Brill, R.W., 2003. Horizontal movements of bigeye tuna (Thunnus obesus) near Hawaii determined by Kalman filter analysis of archival tagging data. Fisheries Oceanography, 12(3):141-151
 
@@ -14,10 +12,10 @@ The model is one of the most simple yet versatile tools for geolocation. It is r
 
 # Cheatsheet of Kftrack #
 
-![http://geolocation.googlecode.com/svn/wiki/images/kftrack.jpg](http://geolocation.googlecode.com/svn/wiki/images/kftrack.jpg)
+![](https://github.com/positioning/kalmanfilter/wiki/images/kftrack.jpg)
 
 # Input data format #
-```
+```r
 > track
   day month year    lon  lat
   21     1 1999 201.750 18.65
@@ -29,8 +27,7 @@ The model is one of the most simple yet versatile tools for geolocation. It is r
 ```
 
 # Basic Workflow #
-
-```
+```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
 
 library(kftrack)  

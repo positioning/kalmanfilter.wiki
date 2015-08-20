@@ -212,15 +212,15 @@ Std. dev.: 13.5800 29.58500
 
 ### SST step (for running Trackit+SST) - just make sure you download all data from 0-360 longitude ###
 ```r
-  ### For example, we are requesting all data between 26 and 51 N for the world
+### For example, we are requesting all data between 26 and 51 N for the world
   
-  sst.path<-get.sst.from.server(track, lonlow=0, lonhigh=360, latlow=26, lathigh=51)
+sst.path<-get.sst.from.server(track, lonlow=0, lonhigh=360, latlow=26, lathigh=51)
 ```
 
 ### 1. Download a hotfix script ###
 ```r
-  library(trackit)
-  source('http://geolocation.googlecode.com/svn/trunk/updates/lon180trackit.r')
+library(trackit)
+source('http://geolocation.googlecode.com/svn/trunk/updates/lon180trackit.r')
 ```
 
 ### 2. Obtain simulated example files for a migratory bird (start West, end East) to follow along ###
@@ -235,34 +235,34 @@ sst <- subset(sst, sst>0)
 
 ### 3. Run `prepit` as usual ###
 ```r
-  ### Running Trackit+SST, therefore, download the satellite imagery
-  sst.path = get.sst.from.server(track,0,360,26,51)
+### Running Trackit+SST, therefore, download the satellite imagery
+sst.path = get.sst.from.server(track,0,360,26,51)
   
-  ### prepit step
-  prep.track<-prepit(track, sst=sst, 
-                     fix.first=c(285,35,2003,1,1,0,0,0),
-			fix.last=c(10.96376520823528721849,35.92527349625796517785,2004,1,1,0,0,0))  
+### prepit step
+prep.track<-prepit(track, sst=sst, 
+                   fix.first=c(285,35,2003,1,1,0,0,0),
+       			   fix.last=c(10.96376520823528721849,35.92527349625796517785,2004,1,1,0,0,0))  
 ```
 
 ### 4. Apply the hot fix and run `trackit` as usual ###
 ```r
-  ### Direction: "WE" for West to East, otherwise "EW" for East to West
-  prep.track <- hotfix.dayline(prep.track, direction="WE") 
+### Direction: "WE" for West to East, otherwise "EW" for East to West
+prep.track <- hotfix.dayline(prep.track, direction="WE") 
   
-  fit <- trackit(prep.track, rad.ph=-1, D.i=1200, rad.i=400)  
+fit <- trackit(prep.track, rad.ph=-1, D.i=1200, rad.i=400)  
 ```
 
 ### 5. Adjust longitude values from 0-360 to -180 to 180 for plotting purposes ###
 ```r
-  fit <- switch2lon180(fit)
+fit <- switch2lon180(fit)
   
-  ### Plotting
-  fitmap(fit, ci=T)
-  points(truth, cex=.6)
-  points(fit$most.prob.track, col=2,pch=20)  # Trackit solution in red points
+### Plotting
+fitmap(fit, ci=T)
+points(truth, cex=.6)
+points(fit$most.prob.track, col=2,pch=20)  # Trackit solution in red points
 ```
 
-![](http://geolocation.googlecode.com/svn/trunk/testdir/180case/sim-track.jpg)
+![](https://raw.githubusercontent.com/positioning/kalmanfilter/master/testdir/180case/sim-track.jpg)
 
 * And finally the results,
 ```r

@@ -126,9 +126,11 @@ Warning messages:
 ```
 
 # Subsampling light data #
+
 ### Transmitted light data ###
 * Only available now with Wildlife Computer PSATs
 * Light values are already depth-corrected on board of the instrument
+
 ### Recovered light data time series ###
 * Nielsen and Sibert (2007) show that tracks can be reconstructed with high fidelty even when the time series data are at a lower sampling frequency (up to 14 min between successive observations).
 * Sub-sampling full resolution time series will also shorten computation time

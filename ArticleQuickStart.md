@@ -1,5 +1,3 @@
-
-
 # Installation of R and geolocation packages #
 
   * First, download **[R](http://www.r-project.org/)**. To download the latest version, visit **[here](http://cran.rstudio.com/)**, or http://cran.rstudio.com/
@@ -12,30 +10,25 @@
 
   * To make installation a bit easier, a script has been prepared to set up all required packages. To run it, fire up **[R](http://www.r-project.org/)** and type (or paste) the following line:
 
-```
-
-
-  source('http://geolocation.googlecode.com/svn/trunk/install.r')
-  
+```r
+  source('http://geolocation.googlecode.com/svn/trunk/install.r') 
 ```
 
   * if you are running R 3.0, use this script
 
-```
-
-  source('http://geolocation.googlecode.com/svn/trunk/install-3.0.r')
- 
+```r
+  source('http://geolocation.googlecode.com/svn/trunk/install-3.0.r') 
 ```
 
 ### Manual installation of geolocation packages (for R-2.15 or older) ###
 
-  * Go to our **[Downloads](http://code.google.com/p/geolocation/downloads/list)** to download the package files, according to your operating system (OS). Notice different OS will have different file extensions.
+  * Go to our **[repository](https://github.com/positioning/kalmanfilter/tree/master/Rpack)** to download the package files, according to your operating system (OS). Notice different OS will have different file extensions.
 
   * If you are unsure what to download, always download the **32-bit** versions.
 
   * Start up R and install the packages by the R user-interface and browse to the downloaded file
 
-![http://geolocation.googlecode.com/svn/wiki/images/Rlocalpackage.jpg](http://geolocation.googlecode.com/svn/wiki/images/Rlocalpackage.jpg)
+![](https://github.com/positioning/kalmanfilter/wiki/images/Rlocalpackage.jpg)
 
   * Or copy and pasting one or all of the following lines as commands in R
 
@@ -43,7 +36,7 @@
 
   * For example, for a Mac OSX:
 
-```
+```r
 ### Make sure you know the file directory where 
 ### you have downloaded the files and file extensions
 ### First argument below is the file path, enclosed in quotes
@@ -53,7 +46,6 @@ install.packages("~/Desktop/mac/kftrack.tgz", repos=NULL)
 install.packages("~/Desktop/mac/ukfsst.tgz", repos=NULL)
 
 install.packages("~/Desktop/mac/trackit.tgz", repos=NULL) 
-
 ```
 
 # It is best to... #
@@ -71,7 +63,7 @@ install.packages("~/Desktop/mac/trackit.tgz", repos=NULL)
 
   * Kftrack
 
-```
+```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
 
 library(kftrack)
@@ -90,7 +82,7 @@ save(fit1, file="kf-example.Rdata")
 
   * Ukfsst or Kfsst
 
-```
+```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
 
 library(ukfsst)
@@ -115,7 +107,7 @@ save(fit2, file="kf-example.Rdata")
 
   * Trackit
 
-```
+```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
 
 library(trackit)
@@ -148,7 +140,7 @@ Assume we have run our tracks successfully, and everything is in an active R ses
 
   * Make sure you note where you save the downloaded file. Drag-and-drop the file into the main R window, or use the function, `source`
 
-```
+```r
 # Note: delete the hash sign (#) to uncomment a line
 
 # Preparation; find out/ define your working directory:
@@ -166,6 +158,6 @@ fit2csv(fit2)
 
   * A set of output files (e.g `fit1a.csv`, `fit1b.csv`, `fit1c.csv`) will be generated for each tag
 > The output files are:
-  * `-a.csv` - track points
-  * `-b.csv` - model parameters
-  * `-c.csv` - initialization values to model
+    `-a.csv` - track points
+    `-b.csv` - model parameters
+    `-c.csv` - initialization values to model

@@ -158,6 +158,6 @@ fit2csv(fit2)
 
   * A set of output files (e.g `fit1a.csv`, `fit1b.csv`, `fit1c.csv`) will be generated for each tag
 > The output files are:
-    `-a.csv` - track points
-    `-b.csv` - model parameters
-    `-c.csv` - initialization values to model
+  ..1 `-a.csv` - track points
+  ..1 `-b.csv` - model parameters
+  ..1 `-c.csv` - initialization values to model

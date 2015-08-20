@@ -1,5 +1,7 @@
 # What are KF geolocation packages? #
 
+![](https://github.com/positioning/kalmanfilter/wiki/images/intro-ex.jpg)
+
 KF geolocation packages include various state-space models: **[[Kftrack|ArticleKftrack]]**, **[[Kfsst|ArticleKfsst]]**, **[[Ukfsst|ArticleUkfsst]]** and **[[Trackit|ArticleTrackit]]**. KF is simply a shorthand for Kalman filter that all these packages utilize. State-space models are a generic statistical modeling technique when a model describing the observations/ measurements is coupled to a model describing the hidden process that cannot be directly measured. Refer to [Patterson et al. 2008 Trends in Ecology and Evolution 23(2):87-94](http://fics.hiit.fi/files/Patterson%20et%20al%202008%20TREE.pdf) and [Jonsen et al. 2013 Deep-Sea Research II 88-89:34-46](http://marinescience.mq.edu.au/~ijonsen/papers/2013-jonsen-etal.pdf) for a review of state-space models.
 
 # Similarities among KF packages #
@@ -56,4 +58,3 @@ track<-track[abs(track$lat)<90,]
 ```
 
 ![](https://github.com/positioning/kalmanfilter/wiki/images/convergence.jpg)
-![](https://github.com/positioning/kalmanfilter/wiki/images/intro-ex.jpg)

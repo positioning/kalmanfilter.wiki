@@ -69,9 +69,9 @@ prep.track<-prepit(track, fix.first=c(360-161.45,22.85,2002,9,10,0,0,0),
 fit<-trackit(prep.track)
 ```
 
-  ##### 1. Load packages #####
-  ##### 2. Read in data files (light, SST data) #####
-  ##### 3. (Optional) Perform depth correction of light measurements #####
+##### 1. Load packages #####
+##### 2. Read in data files (light, SST data) #####
+##### 3. (Optional) Perform depth correction of light measurements #####
 ```r
   track <- two.layer.depth.corr(track)
 ```

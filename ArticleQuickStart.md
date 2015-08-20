@@ -1,6 +1,6 @@
 # Installation of R and geolocation packages #
 
-  * First, download **[R](http://www.r-project.org/)**. To download the latest version, visit **[here](http://cran.rstudio.com/)**, or http://cran.rstudio.com/
+  * First, download **[R](http://www.r-project.org/)**. To download the latest version, visit http://cran.rstudio.com/
 
   * Please understand that R is being very rapidly developed and geolocation packages may sometimes lag in catching up with the fundamental changes made in R.
 
@@ -61,7 +61,7 @@ install.packages("~/Desktop/mac/trackit.tgz", repos=NULL)
 
   * Start up R, copy-and-paste lines or block of code to run the commands
 
-  * Kftrack
+  * [[Kftrack|ArticleKftrack]]
 
 ```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
@@ -80,7 +80,7 @@ plot(fit1, map=FALSE, ci=TRUE)
 save(fit1, file="kf-example.Rdata")
 ```
 
-  * Ukfsst or Kfsst
+  * [[Ukfsst|ArticleUkfsst ]] or [[Kfsst|ArticleKfsst ]]
 
 ```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
@@ -105,7 +105,7 @@ plot(fit2, map=FALSE, ci=TRUE)
 save(fit2, file="kf-example.Rdata")
 ```
 
-  * Trackit
+  * [[Trackit|ArticleTrackit ]]
 
 ```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line

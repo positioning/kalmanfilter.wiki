@@ -8,7 +8,7 @@
 
 ### Easy installation of geolocation packages ###
 
-  * To make installation a bit easier, a script has been prepared to set up all required packages. To run it, fire up **[R](http://www.r-project.org/)** and type (or paste) the following line:
+  * To make installation a bit easier, a script has been prepared to set up all required packages. To run it, fire up R and type (or paste) the following line:
 
 ```r
   source('http://geolocation.googlecode.com/svn/trunk/install.r') 
@@ -61,7 +61,7 @@ install.packages("~/Desktop/mac/trackit.tgz", repos=NULL)
 
   * Start up R, copy-and-paste lines or block of code to run the commands
 
-  * [[Kftrack|ArticleKftrack]]
+  * **[[Kftrack|ArticleKftrack]]**
 
 ```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
@@ -80,7 +80,7 @@ plot(fit1, map=FALSE, ci=TRUE)
 save(fit1, file="kf-example.Rdata")
 ```
 
-  * [[Ukfsst|ArticleUkfsst ]] or [[Kfsst|ArticleKfsst ]]
+  * **[[Ukfsst|ArticleUkfsst]]** or **[[Kfsst|ArticleKfsst]]**
 
 ```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
@@ -105,7 +105,7 @@ plot(fit2, map=FALSE, ci=TRUE)
 save(fit2, file="kf-example.Rdata")
 ```
 
-  * [[Trackit|ArticleTrackit ]]
+  * **[[Trackit|ArticleTrackit]]**
 
 ```r
 # Note: delete the hash sign (#) at the beginning to uncomment a line

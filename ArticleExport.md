@@ -34,3 +34,6 @@ fit2csv(fit2)
   1. `-a.csv` - track points
   1. `-b.csv` - model parameters
   1. `-c.csv` - initialization values to model
+
+### R tutorials on export ###
+  * [Quick-R On Exporting Data](http://www.statmethods.net/input/exportingdata.html)  

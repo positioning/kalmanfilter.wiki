@@ -1,10 +1,28 @@
-
-
 # Overview #
 
-Kfsst is superceded by Ukfsst. Refer to ArticleUkfsst and ArticleRefKfsst for usage details. Installation of Kfsst can be found here ArticleQuickStartOld.
+Kfsst is superceded by Ukfsst. Refer to ArticleUkfsst and ArticleRefKfsst for usage details. 
 
-# Publications #
+# Installation #
+
+** We recommend the following R version:
+
+  * R-2.8.1
+
+> http://cran.r-project.org/bin/windows/base/old/2.8.1/
+
+  * Geolocation packages
+
+> http://tagbase.googlecode.com/files/library.zip
+
+Move the extracted package folders into the R library folder. To find out where your R library folder is located, type in R:
+
+> `library()`
+
+And look for something like this:
+
+> `Packages in library 'C:/R/R-2.8.1/library':`
+
+# [[Publications|ArticleRefs]] #
 
 [Kfsst](http://www.soest.hawaii.edu/PFRP/reprints/nielsen_geolocation.pdf) - Nielsen, A., Bigelow, K. A., Musyl, M. K., and Sibert, J. R. 2006. Improving light-based geolocation by including sea surface temperature. Fisheries Oceanography, 15(4), 314-325.
 
@@ -12,4 +30,4 @@ Galuardi, B., Nielsen, A., Lutcavage, M. Optimizing Smoothed Sea Surface Tempera
 
 # Cheatsheet of Kfsst #
 
-![http://geolocation.googlecode.com/svn/wiki/images/ukfsst.jpg](http://geolocation.googlecode.com/svn/wiki/images/ukfsst.jpg)
+![](https://github.com/positioning/kalmanfilter/wiki/images/ukfsst.jpg)

@@ -4,7 +4,7 @@ Since there are many tutorial written to import and export data, we will refer t
 
 However we have some tips for users:
 
-  * 1. Know your working directory
+  * Know your working directory
 
 > Your working directory is the first place R looks for reading and writing files, so your life will be a lot easier if you know where this directory is. Working directory can be looked up with R via the command:
 ```r
@@ -31,12 +31,12 @@ read.csv("mydata.csv")
 read.csv("C:/temp/mydata.csv")
 ```
 
-  * 2. Use a single forward slash for directory path (think Linux/ Mac) or use double backslash in Windows:
+  * Use a single forward slash for directory path (think Linux/ Mac) or use double backslash in Windows:
 ```r
 setwd("C:\\temp")
 ```
 
-  * 3. Make sure you use the correctly capitalized file names. This process is easily accomplished with "auto-complete as you type" feature via the "Tab" button across different platforms.  Or in Windows, drag-and-drop the file into the R main session window, and the full path of that file will be exposed.
+  * Make sure you use the correctly capitalized file names. This process is easily accomplished with "auto-complete as you type" feature via the "Tab" button across different platforms.  Or in Windows, drag-and-drop the file into the R main session window, and the full path of that file will be exposed.
 
 ### R tutorials on import ###
 

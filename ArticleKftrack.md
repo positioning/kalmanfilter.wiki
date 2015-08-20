@@ -48,4 +48,4 @@ plot(fit)
 	
 # Handling tracks crossing from 360 to 0 longitude and vice versa #
 
-Handling 0-360 issue is very easy in Kftrack. Just change your longitude to -180 to 180, or to an [arbitary offset |ArticleUkfsst#handling-tracks-crossing-from-360-to-0-longitude-and-vice-versa].
+Handling 0-360 issue is very easy in Kftrack. Just change your longitude to -180 to 180, or to an [[arbitary offset |ArticleUkfsst#handling-tracks-crossing-from-360-to-0-longitude-and-vice-versa]].

@@ -1,6 +1,6 @@
 # Bathymetric correction with Analyzepsat #
 ![](https://github.com/positioning/kalmanfilter/wiki/images/Tag04233-2005UD.png)
-Analyzepsat is an add-on package for kftrack, ukfsst and trackit. It is used for import, analysis and display of pop-up and archival tag data. It is primarily focused on data returned by Microwave Telemetry fish tags but many of the functions may be used on any tag data conforming to the proper format.
+Analyzepsat is an add-on package for **[[Kftrack|ArticleKftrack]]**, **[[Ukfsst|ArticleUkfsst]]** and **[[Trackit|ArticleTrackit]]**. It is used for import, analysis and display of pop-up and archival tag data. It is primarily focused on data returned by Microwave Telemetry fish tags but many of the functions may be used on any tag data conforming to the proper format.
 
 The main driver behind the packages creation is a bathymetric correction scheme for light based geolocation data. Functionality exists for interpolation for missing days as well as alternate import workflows for Tagbase integration.
 
@@ -41,11 +41,9 @@ Major functions of analyzepsat include:
   * Display temperature/depth data nicely
   * Download bathymetric data and correct fitted tracks
   * Produce publication quality maps with fitted tracks
-  * [[Produce utilization distributions (UD) based on covariance of fitted tracks|analyzepsatUD]]
+  * **[[Produce utilization distributions (UD) based on covariance of fitted tracks|analyzepsatUD]]**
   * Produce vertical habitat envelopes (currently, MTI tags only)
   * Display SST data downloaded during ukfsst/trackit analysis
   * Export tracks, confidence intervals and UD to shapefiles and .asc files (for ArcGIS and others)
-
-
 
 We can't cover all the details here but the help files are decent and always improving!

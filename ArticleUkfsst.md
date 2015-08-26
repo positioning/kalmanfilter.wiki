@@ -107,3 +107,10 @@ sst.path<-get.reynolds(track[,c(3,2,1)], lonlow=0, lonhigh=360, latlow=18, lathi
 ```
   * Once download is complete, you are good to go!
   * Lastly, make sure once you have obtained a fit, substract the offset from the fitted object.
+```r
+# Revert back to -180 to 180
+
+fit$most.prob.track[,1] <-  fit$most.prob.track[,1] - myoffset
+fit$nominal.track[,1] <-  fit$nominal.track[,1] - myoffset
+fit$pred.track[,1] <-  fit$pred.track[,1] - myoffset
+```  

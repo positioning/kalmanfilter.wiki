@@ -25,6 +25,7 @@
 **Extras**	
   * [[Bathymetric correction with Analyzepsat|Analyzepsat]]
   * [[Generating Utilization Distribution (UD)|analyzepsatUD]]
+  * [[Feeding model results to a remote sensing data extraction routine|ArticleXtracto]]
   
 **Others**  
   * [[Working with Wildlife Computers DAP/GPE|ArticleWcDap]]

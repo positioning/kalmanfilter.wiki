@@ -113,4 +113,27 @@ sst.path<-get.reynolds(track[,c(3,2,1)], lonlow=0, lonhigh=360, latlow=18, lathi
 fit$most.prob.track[,1] <-  fit$most.prob.track[,1] - myoffset
 fit$nominal.track[,1] <-  fit$nominal.track[,1] - myoffset
 fit$pred.track[,1] <-  fit$pred.track[,1] - myoffset
-```  
+```
+
+# Usage tips #
+
+##### When getting unrealistic movement raw data (generally latitudinal), should I discarded them before running the model or will it handle those events efficiently? ######
+
+Yes, you can experiment with throwing out outliers one at a time (then run model after each elimination), or you take them all out before trying a model. You can compare the model results as you clean out the raw data more and more. You generally do not want to be over-aggressive and "trim" the raw data too much, as it would become increasingly more subjective, which is not what you want. 
+
+The preferred way to eliminate an outlier is to assign that longitude/ latitude/ SST as missing, i.e. `NA`. Ukfsst can withstand 1 missing value in a row of raw data (Lon, Lat, SST), so that the rest of the data can still be utilize in the model. For example, this is OK:
+
+```r
+  > head(track)
+  day month year       lon      lat   sst
+    9     1 2003 175.01227 34.84846 21.30
+   10     1 2003 178.88831 38.14712 20.10
+   11     1 2003 178.28817 32.53389 NA
+   12     1 2003 177.94039 26.73982 14.31
+   13     1 2003 177.84508 NA 		16.50
+   14     1 2003 NA		   39.64455 18.09
+```
+
+##### When using I get horizontal (i.e. longitudinal) elipses as a location confidence region, is this correct or did something go wrong? ######
+
+The ellipses should look like nice ellipses (round) but not thin dotted lines. If you see dotted lines, the model is mis-specified. Feel free to send a screenshot to confirm. You can usually get around this by setting `bx.a=F`, and/ `sx.a=F`, or sometimes in combination. Basically, try an alternative set of model parameters, get convergence and inspect the ellipses again.

@@ -13,7 +13,7 @@ Assuming you have obtained a converged "fit", here's how you can get the CIs:
     low <- lon - 2 * std
     hig <- lon + 2 * std
 ```
-![](https://github.com/positioning/kalmanfilter/wiki/images/Fig-stdev.jpeg)
+![](https://github.com/positioning/kalmanfilter/wiki/images/Fig-stdev.jpg)
 
 To export the confidence regions into a shapefile, use the `CI2shp` in [[Analyzepsat]]:
 

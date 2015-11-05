@@ -24,5 +24,6 @@ fmat <- data.frame(track[,c(3,2,1)],
                    fit$var.most.prob.track,fit$most.prob.track,0,0)
 names(fmat) <- c("Year", "Month", "Day", "V11", "V12", "V21", 
                        "V22", "Lon_E", "Lat_N", "max_depth", "SST")
-CI2shp(fmat, fname = "testshp", level = 0.95, npoints = 100, proj4string = CRS("+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs "))					   
+CI2shp(fmat, fname = "testshp", level = 0.95, npoints = 100, 
+       proj4string = CRS("+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs "))					   
 ```

@@ -22,7 +22,8 @@
   * [[Trackit Parameters|ArticleParTrackit]]
   * [[Trackit Reference manual|ArticleRefTrackit]]
   
-**Extras**	
+**Extras**
+  * [[Extracting confidence intervals and regions|ArticleCI]]	
   * [[Bathymetric correction with Analyzepsat|Analyzepsat]]
   * [[Generating Utilization Distribution (UD)|analyzepsatUD]]
   * [[Feeding model results to a remote sensing data extraction routine|ArticleXtracto]]

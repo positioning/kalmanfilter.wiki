@@ -11,13 +11,13 @@
   * To make installation a bit easier, a script has been prepared to set up all required packages. To run it, fire up R and type (or paste) the following line:
 
 ```r
-  source('http://geolocation.googlecode.com/svn/trunk/install.r') 
+  source('http://github.com/positioning/kalmanfilter/raw/master/install.r') 
 ```
 
   * if you are running R 3.0, use this script
 
 ```r
-  source('http://geolocation.googlecode.com/svn/trunk/install-3.0.r') 
+  source('http://github.com/positioning/kalmanfilter/raw/master/install-3.0.r') 
 ```
 
 ### Manual installation of geolocation packages (for R-2.15 or older) ###

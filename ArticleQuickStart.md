@@ -4,7 +4,7 @@
 
   * Please understand that R is being very rapidly developed and geolocation packages may sometimes lag in catching up with the fundamental changes made in R.
 
-  * Our currently tested version is R-3.2.0.
+  * We are implementing updates to support ncdf4 in R versions 3.1+. So for now, if you really need everything to work, revert to R-2.15.
 
 ### Easy installation of geolocation packages ###
 

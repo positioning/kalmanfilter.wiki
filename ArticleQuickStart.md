@@ -14,12 +14,6 @@
   source('http://github.com/positioning/kalmanfilter/raw/master/install.r') 
 ```
 
-  * if you are running R 3.0, use this script
-
-```r
-  source('http://github.com/positioning/kalmanfilter/raw/master/install-3.0.r') 
-```
-
 ### Manual installation of geolocation packages (for R-2.15 or older) ###
 
   * Go to our **[repository](https://github.com/positioning/kalmanfilter/tree/master/Rpack)** to download the package files, according to your operating system (OS). Notice different OS will have different file extensions.

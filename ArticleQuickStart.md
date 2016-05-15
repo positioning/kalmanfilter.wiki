@@ -4,7 +4,7 @@
 
   * Please understand that R is being very rapidly developed and geolocation packages may sometimes lag in catching up with the fundamental changes made in R.
 
-  * We are implementing updates to support ncdf4 in R versions 3.1+. So for now, if you really need everything to work, revert to R-2.15.
+  * We are implementing updates to support ncdf4 in R versions 3.1+. So for now, if you really need everything to work, revert to R-2.15 and do a local, manual package installation. Sorry about the inconvenience. Contact Tim if you need help.
 
 ### Easy installation of geolocation packages ###
 

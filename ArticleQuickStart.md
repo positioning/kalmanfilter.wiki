@@ -4,17 +4,20 @@
 
   * Please understand that R is being very rapidly developed and geolocation packages may sometimes lag in catching up with the fundamental changes made in R.
 
-  * We are implementing updates to support ncdf4 in R versions 3.1+. So for now, if you really need everything to work, revert to R-2.15 and run (i.e., source) this [install script](http://raw.githubusercontent.com/positioning/kalmanfilter/master/install.r) (right click to Save As) locally. 
+  * We are implementing updates to support ncdf4 in R versions 3.1+. So for now, if you really need everything to work, revert to R-3.0.2 and run (i.e., source) this [install script](http://raw.githubusercontent.com/positioning/kalmanfilter/master/install.r) (right click to Save As) locally. 
 
 ### Easy installation of geolocation packages ###
 
   * To make installation a bit easier, a script has been prepared to set up all required packages. To run it, fire up R and type (or paste) the following line:
 
 ```r
-  source('http://github.com/positioning/kalmanfilter/raw/master/install.r') 
+  if (!any('devtools' == installed.packages()[,"Package"])){
+  install.packages('devtools', repos="http://cran.rstudio.com/")}
+  require(devtools)
+  source_url("https://raw.githubusercontent.com/positioning/kalmanfilter/master/install.r") 
 ```
 
-### Manual installation of geolocation packages (for R-2.15 or older) ###
+### Manual installation of geolocation packages (for R-2.14 or older) ###
 
   * Go to our **[repository](https://github.com/positioning/kalmanfilter/tree/master/Rpack)** to download the package files, according to your operating system (OS). Notice different OS will have different file extensions.
 
@@ -82,8 +85,9 @@ save(fit1, file="kf-example.Rdata")
 library(ukfsst)
 #library(kfsst)
 
-# For users with R-3.1 and over, please run the following line as well:
-source('http://geolocation.googlecode.com/svn/trunk/support/ukfsst/func_ukfsst.r')
+# For users with R-3.0 and over, please run the following line as well:
+require(devtools)
+source_url('https://github.com/positioning/kalmanfilter/raw/master/support/ukfsst/func_ukfsst.r')
 
 data(blue.shark) # load packaged example data
 #track<-read.table("datafile.dat", header=TRUE) # change file name and path for your own file
@@ -106,10 +110,11 @@ save(fit2, file="kf-example.Rdata")
 
 library(trackit)
 
-# For users with R-3.1 and over, please run the following lines as well:
+# For users with R-3.0 and over, please run the following lines as well:
+require(devtools)
 data(gmt3); data(deltat); deltat$JDE = with(deltat,JDE(year,month,day))
-source('http://geolocation.googlecode.com/svn/trunk/support/trackit/func_prepit.r')
-source('http://geolocation.googlecode.com/svn/trunk/support/trackit/func_trackit.r')
+source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_prepit.r") 
+source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_trackit.r") 
   
 data(drifter) # load packaged example data
 #track<-read.table("datafile.dat", header=TRUE) # change file name and path for your own file

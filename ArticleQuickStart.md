@@ -83,7 +83,7 @@ save(fit1, file="kf-example.Rdata")
 library(ukfsst)
 #library(kfsst)
 
-# For users with R-3.0 and over, please run the following line as well:
+# For users with R-3.0 and over, please run the following as well:
 require(devtools)
 source_url('https://github.com/positioning/kalmanfilter/raw/master/support/ukfsst/func_ukfsst.r')
 

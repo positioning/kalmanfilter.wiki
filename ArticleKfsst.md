@@ -12,7 +12,7 @@ We recommend files associated with an older R version:
 
   * Geolocation packages
 
-> http://tagbase.googlecode.com/files/library.zip
+> https://github.com/tagbase/tagbase/raw/master/files/library.zip
 
 Move the extracted package folders into the R library folder. To find out where your R library folder is located, type in R:
 

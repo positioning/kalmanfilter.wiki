@@ -15,9 +15,7 @@ The model is unique in estimating the most probable track without making any lig
 
 ### See an example in R before working on your own dataset ###
 
-```r
-source('http://geolocation.googlecode.com/svn/trunk/test-trackit.r')
-```
+https://github.com/positioning/kalmanfilter/blob/master/test-trackit.r
 
 # Now, for your own data: #
 #### Input data format ####
@@ -56,10 +54,10 @@ source('http://geolocation.googlecode.com/svn/trunk/test-trackit.r')
 library(trackit)
 
 # For users with R-3.0 and over, please run the following lines as well:
-data(deltat); deltat$JDE = with(deltat,JDE(year,month,day))  # a fix for R 3.0+
-# fix for path.packages issues for R.3.1+
-source("http://geolocation.googlecode.com/svn/trunk/support/trackit/func_prepit.r")  
-source("http://geolocation.googlecode.com/svn/trunk/support/trackit/func_trackit.r")
+require(devtools)
+data(gmt3); data(deltat); deltat$JDE = with(deltat,JDE(year,month,day))
+source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_prepit.r") 
+source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_trackit.r") 
 
 track<-read.table("datafile.dat", header=TRUE) # change file name and path for your own file
 
@@ -219,15 +217,25 @@ sst.path<-get.sst.from.server(track, lonlow=0, lonhigh=360, latlow=26, lathigh=5
 
 ### 1. Download a hotfix script ###
 ```r
-library(trackit)
-source('http://geolocation.googlecode.com/svn/trunk/updates/lon180trackit.r')
+require(trackit); require(devtools)
+source_url('https://github.com/positioning/kalmanfilter/raw/master/support/trackit/lon180trackit.r')
 ```
 
 ### 2. Obtain simulated example files for a migratory bird (start West, end East) to follow along ###
 ```r
-track=read.table("http://geolocation.googlecode.com/svn/trunk/testdir/180case/light.dat", sep=" ", head=T)
-sst=read.csv("http://geolocation.googlecode.com/svn/trunk/testdir/180case/sstvalues.csv", head=T)
-truth <- read.table("http://geolocation.googlecode.com/svn/trunk/testdir/180case/truth.dat", sep=" ", head=F)
+### Simple function to download text files through https
+read.txt <- function(url, sep=' ', head=T,...){
+  require(httr)
+  lfile <- paste(tempdir(),'txtfile.txt',sep='/')
+  writeBin(content(GET(url), "raw"), lfile)
+  return(read.table(lfile, sep=sep, head=head, ...))
+}
+
+### Reading the test files
+track <- read.txt("https://github.com/positioning/kalmanfilter/raw/master/testdir/180case/light.dat")
+sst <- read.txt("https://github.com/positioning/kalmanfilter/raw/master/testdir/180case/sstvalues.csv", sep=",")
+truth <- read.txt("https://github.com/positioning/kalmanfilter/raw/master/testdir/180case/truth.dat", head=F)
+
 
 ### No SST values when the bird went over land
 sst <- subset(sst, sst>0)

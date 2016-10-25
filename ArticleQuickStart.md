@@ -4,7 +4,7 @@
 
   * Please understand that R is being very rapidly developed and geolocation packages may sometimes lag in catching up with the fundamental changes made in R.
 
-  * We are implementing updates to support ncdf4 in R versions 3.1+. So for now, if you really need everything to work, revert to R-3.0.2 and run (i.e., source) this [install script](http://raw.githubusercontent.com/positioning/kalmanfilter/master/install.r) (right click to Save As) locally. 
+  * We are implementing updates to support ncdf4 in R versions 3.1+. So for now, if you really need everything to work, revert to R-3.0.2 [Windows](https://cran.r-project.org/bin/windows/base/old/3.0.2/) or [Mac](https://cran.r-project.org/bin/macosx/old/R-3.0.2.pkg) and run this [install script](http://raw.githubusercontent.com/positioning/kalmanfilter/master/install.r) (right click to Save As) locally. 
 
 ### Easy installation of geolocation packages ###
 

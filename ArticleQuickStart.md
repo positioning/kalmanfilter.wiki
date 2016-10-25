@@ -8,7 +8,7 @@
 
 ### Easy installation of geolocation packages ###
 
-  * To make installation a bit easier, a script has been prepared to set up all required packages. To run it, fire up R and type (or paste) the following line:
+  * To make installation a bit easier, a script has been prepared to set up all required packages. To run it, fire up R and type (or paste) the following:
 
 ```r
   if (!any('devtools' == installed.packages()[,"Package"])){

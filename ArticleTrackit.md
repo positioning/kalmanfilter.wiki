@@ -310,8 +310,9 @@ R-3.0 has made some changes to their base functions, and whenever their team dec
   data(deltat); deltat$JDE = with(deltat,JDE(year,month,day))
 
   # Fix for R-3.2: add also these lines
-  source("http://geolocation.googlecode.com/svn/trunk/support/trackit/func_prepit.r")  
-  source("http://geolocation.googlecode.com/svn/trunk/support/trackit/func_trackit.r")
+  require(devtools)
+  source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_prepit.r") 
+  source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_trackit.r") 
 ```
 
 # Known issues #

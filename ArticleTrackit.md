@@ -53,11 +53,12 @@ https://github.com/positioning/kalmanfilter/blob/master/test-trackit.r
 
 library(trackit)
 
-# For users with R-3.0 and over, please run the following lines as well:
+# For use with R-3.0.2 (last checked version), please run the following as well:
 require(devtools)
 data(gmt3); data(deltat); deltat$JDE = with(deltat,JDE(year,month,day))
 source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_prepit.r") 
-source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_trackit.r") 
+source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_trackit.r")
+source_url('https://github.com/positioning/kalmanfilter/raw/master/support/download-https.r') 
 
 track<-read.table("datafile.dat", header=TRUE) # change file name and path for your own file
 

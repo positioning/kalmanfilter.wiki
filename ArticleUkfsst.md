@@ -37,9 +37,10 @@ example(blue.shark)
 
 library(ukfsst)
 
-# For users with R-3.0 and over, please run the following as well:
+# For use with R-3.0.2 (last checked version), please run the following as well:
 require(devtools)
 source_url('https://github.com/positioning/kalmanfilter/raw/master/support/ukfsst/func_ukfsst.r')
+source_url('https://github.com/positioning/kalmanfilter/raw/master/support/download-https.r')
   
 track<-read.table("datafile.dat", header=TRUE) # change file name and path for your own file
 sst.path <- get.sst.from.server(track) 
@@ -99,6 +100,7 @@ This problem will appear in the Eastern Atlantic when an animal crosses 0/360 lo
 ```r
 require(devtools)
 source_url('https://github.com/positioning/kalmanfilter/raw/master/support/ukfsst/get-reynolds.R')
+source_url('https://github.com/positioning/kalmanfilter/raw/master/support/download-https.r')
 ```
   * Input arguments include a request of SST data from 0 to 360 longitude, so that everything is downloaded
   * Then apply an offset to the downloaded files, via the argument, `offsetx`

@@ -99,7 +99,7 @@ fit<-trackit(prep.track)
   #                       localsstfolder="c:/temp/sstfolder")
 ```
 ##### 6. Run the model via the `trackit` function #####
-* It is not uncommon that model fails to converge. Try using different initial values or turn off estimation of some **[parameters](ArticleParTrackit.md)** to simplify the model. For instance, for tracks with a very short deployment, try
+* It is not uncommon that model fails to converge. Try using different initial values or turn off estimation of some **[parameters](ArticleParTrackit.md)** to simplify the model. For instance, for tracks with a very short deployment, try. Here's a [table](https://drive.google.com/open?id=12_HNOZiLIsxVk3PyR2DJh92np5SRM5OtHPeek_w3crA) of other tips, thanks for Dr Kevin Weng to summarizing it.
 ```r
   fit <- trackit(prep.track, ss3.ph=-1)
 

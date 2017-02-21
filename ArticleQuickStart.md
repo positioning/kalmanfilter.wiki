@@ -91,7 +91,7 @@ source_url('https://github.com/positioning/kalmanfilter/raw/master/support/downl
 data(blue.shark) # load packaged example data
 #track<-read.table("datafile.dat", header=TRUE) # change file name and path for your own file
 
-sst.path<-get.sst.from.server(track)
+sst.path<- suppressWarnings(get.sst.from.server(blue.shark))
 #sst.file<-write.sst.field(sst.path) # only used in kfsst
 
 track <- blue.shark # delete this line when you use your own data

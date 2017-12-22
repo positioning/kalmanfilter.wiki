@@ -2,7 +2,7 @@
 
   * Please understand that R is being very rapidly developed and geolocation packages may sometimes lag in catching up with the fundamental changes made in R.
 
-  * We are implementing updates to support ncdf4 in R versions 3.1+. So for now, if you really need everything to work, revert to R-3.0.2 [Windows](https://cran.r-project.org/bin/windows/base/old/3.0.2/) or [Mac](https://cran.r-project.org/bin/macosx/old/R-3.0.2.pkg) and run this [install script](http://raw.githubusercontent.com/positioning/kalmanfilter/master/install.r) (right click to Save As) locally. 
+  * We just completed updates to support ncdf4 and R.3.4.3. Let us know if you have experienced any issues.
 
 ### Easy installation of geolocation packages ###
 
@@ -15,33 +15,6 @@
   source_url("https://raw.githubusercontent.com/positioning/kalmanfilter/master/install.r") 
 ```
 
-### Manual installation of geolocation packages (for R-2.14 or older) ###
-
-  * Go to our **[repository](https://github.com/positioning/kalmanfilter/tree/master/Rpack)** to download the package files, according to your operating system (OS). Notice different OS will have different file extensions.
-
-  * If you are unsure what to download, always download the **32-bit** versions.
-
-  * Start up R and install the packages by the R user-interface and browse to the downloaded file
-
-![](https://github.com/positioning/kalmanfilter/wiki/images/Rlocalpackage.jpg)
-
-  * Or copy and pasting one or all of the following lines as commands in R
-
-  * Make sure, you **REMOVE** "-x64" from the filename of your downloaded 64-bit package
-
-  * For example, for a Mac OSX:
-
-```r
-### Make sure you know the file directory where 
-### you have downloaded the files and file extensions
-### First argument below is the file path, enclosed in quotes
-
-install.packages("~/Desktop/mac/kftrack.tgz", repos=NULL)
-
-install.packages("~/Desktop/mac/ukfsst.tgz", repos=NULL)
-
-install.packages("~/Desktop/mac/trackit.tgz", repos=NULL) 
-```
 
 # It is best to... #
 
@@ -83,11 +56,6 @@ save(fit1, file="kf-example.Rdata")
 library(ukfsst)
 #library(kfsst)
 
-# For use with R-3.0.2 (last checked version), please run the following as well:
-require(devtools)
-source_url('https://github.com/positioning/kalmanfilter/raw/master/support/ukfsst/func_ukfsst.r')
-source_url('https://github.com/positioning/kalmanfilter/raw/master/support/download-https.r')
-
 data(blue.shark) # load packaged example data
 #track<-read.table("datafile.dat", header=TRUE) # change file name and path for your own file
 
@@ -108,13 +76,7 @@ save(fit2, file="kf-example.Rdata")
 # Note: delete the hash sign (#) at the beginning to uncomment a line
 
 library(trackit)
-
-# For use with R-3.0.2 (last checked version), please run the following as well:
-require(devtools)
 data(gmt3); data(deltat); deltat$JDE = with(deltat,JDE(year,month,day))
-source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_prepit.r") 
-source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_trackit.r")
-source_url('https://github.com/positioning/kalmanfilter/raw/master/support/download-https.r') 
   
 data(drifter) # load packaged example data
 #track<-read.table("datafile.dat", header=TRUE) # change file name and path for your own file

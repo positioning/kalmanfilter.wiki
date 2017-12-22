@@ -52,13 +52,7 @@ https://github.com/positioning/kalmanfilter/blob/master/test-trackit.r
 # Note: delete the hash sign (#) at the beginning to uncomment a line
 
 library(trackit)
-
-# For use with R-3.0.2 (last checked version), please run the following as well:
-require(devtools)
 data(gmt3); data(deltat); deltat$JDE = with(deltat,JDE(year,month,day))
-source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_prepit.r") 
-source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_trackit.r")
-source_url('https://github.com/positioning/kalmanfilter/raw/master/support/download-https.r') 
 
 track<-read.table("datafile.dat", header=TRUE) # change file name and path for your own file
 
@@ -309,11 +303,7 @@ R-3.0 has made some changes to their base functions, and whenever their team dec
 
   # Fix: load the data before calling prepit()
   data(deltat); deltat$JDE = with(deltat,JDE(year,month,day))
-
-  # Fix for R-3.2: add also these lines
-  require(devtools)
-  source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_prepit.r") 
-  source_url("https://github.com/positioning/kalmanfilter/raw/master/support/trackit/func_trackit.r") 
+  
 ```
 
 # Known issues #

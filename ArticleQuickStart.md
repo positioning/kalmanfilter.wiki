@@ -12,7 +12,10 @@
   if (!any('devtools' == installed.packages()[,"Package"])){
   install.packages('devtools', repos="http://cran.rstudio.com/")}
   require(devtools)
-  source_url("https://raw.githubusercontent.com/positioning/kalmanfilter/master/install.r") 
+  source_url("https://raw.githubusercontent.com/positioning/kalmanfilter/master/install.r")
+
+  ### Optional install analyzepsat as well
+  # devtools::install_github('galuardi/analyzepsat', dep = T, ref = 'v4.0')  
 ```
 
 

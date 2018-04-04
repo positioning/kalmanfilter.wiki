@@ -32,8 +32,7 @@ and pop-up satellite tagging. Mar. Biol. (Berl.), 146(5):
 
 to install analyzepsat and all dependencies start R and type the following:
 ```r
-require(devtools)
-source_url("https://raw.githubusercontent.com/positioning/kalmanfilter/master/install_analyzepsat.r")
+devtools::install_github('galuardi/analyzepsat', dep = T, ref = 'v4.0') 
 ```
 
 Major functions of analyzepsat include:

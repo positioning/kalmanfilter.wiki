@@ -12,7 +12,7 @@ data(big.241)
 data(gmt3)
 
 # get bathymetry
-bath = get.bath.data(-180,-150,-10,50)
+bath = get.bath.data(-180,-150,-10,50, res=1)
 
 # add dummy columns
 big.241$sst = 10

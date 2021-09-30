@@ -2,7 +2,7 @@
 
   * Please understand that R is being very rapidly developed and geolocation packages may sometimes lag in catching up with the fundamental changes made in R.
 
-  * We just completed updates to support ncdf4 and R.3.4.3. Let us know if you have experienced any issues.
+  * We just completed updates to support ncdf4 and R.4.1.1. Let us know if you have experienced any issues.
 
 ### Easy installation of geolocation packages ###
 

@@ -40,11 +40,12 @@ https://github.com/positioning/kalmanfilter/blob/master/test-trackit.r
   year month day hour min sec sst
   2003     9   8    0   0   0  21.7
   2003     9   9    0   0   0  22.5   
-  2003     9  10    0   0   0  24.0
-  2003     9  11    0   0   0  21.5
-  2003     9  12    0   0   0  22.0
-  2003     9  13    0   0   0  22.5
+  2003     9  14    0   0   0  24.0
+  2003     9  16    0   0   0  21.5
+  2003     9  22    0   0   0  22.0
+  2003     9  28    0   0   0  22.5
 ```
+* This daily tag-derived SST data frame doesn't have to be continuous. Include any particular day that you have data for.
 
 # Basic Workflow #
 

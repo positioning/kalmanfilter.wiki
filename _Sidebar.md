@@ -17,10 +17,8 @@
   * [[Package details - Kfsst|ArticleKfsst]]
   * [[Package details - Ukfsst|ArticleUkfsst]]
   * [[Ukfsst parameters|ArticleParUkfsst]]
-  * [[Ukfsst reference manual|ArticleRefUkfsst]]
   * [[Package details - Trackit|ArticleTrackit]]
   * [[Trackit Parameters|ArticleParTrackit]]
-  * [[Trackit Reference manual|ArticleRefTrackit]]
   
 **Extras**
   * [[Extracting confidence intervals and regions|ArticleCI]]	
